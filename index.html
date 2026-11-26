@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paperweight – PDF editor</title>
+<meta name="description" content="View, rotate, rearrange, mark up and print PDFs in your browser. Files never leave your device.">
+<meta name="theme-color" content="#2b4a41">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style id="print-page-rules"></style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-select" viewBox="0 0 20 20"><path d="M5 3l10.5 6.6-4.7 1.1 2.7 5.1-2 1.1-2.7-5.2L5 15z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 20 20"><path d="M4.5 5.5V4h11v1.5M10 4v12M7.5 16h5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 20 20"><path d="M13.6 3.4l3 3L7.2 15.8 3.5 16.5l.7-3.7z M11.8 5.2l3 3"/></symbol>
+    <symbol id="i-highlight" viewBox="0 0 20 20"><path d="M12.8 3.6l3.6 3.6-6.6 6.6-3.6.4.4-3.6z M3 17h7"/></symbol>
+    <symbol id="i-rect" viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="1"/></symbol>
+    <symbol id="i-ellipse" viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="7.2" ry="5.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 16L15.5 4.5M8.5 4h7.5v7.5"/></symbol>
+    <symbol id="i-whiteout" viewBox="0 0 20 20"><path d="M3 5.5h14v9H3z" /><path d="M6 10h4M12.5 10h1.5" /></symbol>
+    <symbol id="i-image" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.2"/><circle cx="7.5" cy="8.5" r="1.4"/><path d="M17 13l-4-4-8.5 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 20 20"><path d="M7.5 4.5L4 8l3.5 3.5M4 8h8a4 4 0 010 8H9"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 20 20"><path d="M12.5 4.5L16 8l-3.5 3.5M16 8H8a4 4 0 000 8h3"/></symbol>
+    <symbol id="i-rotl" viewBox="0 0 20 20"><path d="M3.5 3.5V8H8M4 7.8A6.5 6.5 0 1110 16.5"/></symbol>
+    <symbol id="i-rotr" viewBox="0 0 20 20"><path d="M16.5 3.5V8H12M16 7.8A6.5 6.5 0 1010 16.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 20 20"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5.5 5.5l.8 11h7.4l.8-11M8.5 8.5v5M11.5 8.5v5"/></symbol>
+    <symbol id="i-dup" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="10" rx="1"/><path d="M4 13V4.5a1 1 0 011-1h7.5"/></symbol>
+    <symbol id="i-blank" viewBox="0 0 20 20"><path d="M5 3h7l3.5 3.5V17H5z M12 3v3.5h3.5 M10.2 9.5v5 M7.7 12h5"/></symbol>
+    <symbol id="i-extract" viewBox="0 0 20 20"><path d="M5 3h7l3.5 3.5V17H5z M12 3v3.5h3.5 M10.2 9v5.5 M7.8 12.2l2.4 2.4 2.4-2.4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 20 20"><path d="M6 7.5V3h8v4.5M6 14H3.5V8a.5.5 0 01.5-.5h12a.5.5 0 01.5.5v6H14M6 11h8v6H6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></symbol>
+    <symbol id="i-open" viewBox="0 0 20 20"><path d="M3 15.5V5a1 1 0 011-1h3.8l1.8 2H16a1 1 0 011 1v1.5M3 15.5l2.2-6.2a1 1 0 01.9-.6h11.2a.6.6 0 01.6.8l-2 6"/></symbol>
+    <symbol id="i-add" viewBox="0 0 20 20"><path d="M11.5 17H5V3h7l3.5 3.5V11 M12 3v3.5h3.5 M15.5 13.5v5 M13 16h5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 20 20"><rect x="3" y="3" width="5.5" height="6.5" rx=".8"/><rect x="11.5" y="3" width="5.5" height="6.5" rx=".8"/><rect x="3" y="11.5" width="5.5" height="6.5" rx=".8"/><rect x="11.5" y="11.5" width="5.5" height="6.5" rx=".8"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.2"/><path d="M8 4v12"/></symbol>
+    <symbol id="i-left" viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 20 20"><path d="M5 10h10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 5v10M5 10h10"/></symbol>
+    <symbol id="i-fitw" viewBox="0 0 20 20"><path d="M3 10h14M6 7l-3 3 3 3M14 7l3 3-3 3"/></symbol>
+    <symbol id="i-fitp" viewBox="0 0 20 20"><rect x="5.5" y="3" width="9" height="14" rx="1"/><path d="M8 10h4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  </defs>
+</svg>
+
+<div id="app" class="app is-empty">
+  <header class="topbar">
+    <div class="brand" aria-label="Paperweight">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l6 6v18H7z" fill="#fff"/><path d="M20 4v6h6" fill="none" stroke="#c9d3ce" stroke-width="1.5"/><path d="M11 13h11M11 17h11M11 21h6" stroke="#9fb0a9" stroke-width="1.5"/><circle cx="22" cy="24" r="6" fill="#ffd84d" stroke="#1b2226" stroke-width="1.5"/></svg>
+      <span class="brand-name">Paperweight</span>
+    </div>
+    <label class="docname" title="File name used when you download">
+      <input id="docName" type="text" placeholder="Untitled" spellcheck="false" autocomplete="off" aria-label="File name">
+      <span class="unsaved" title="Unsaved changes"></span>
+    </label>
+
+    <div class="group">
+      <button class="btn" data-action="open" title="Open a PDF (Ctrl+O)"><svg class="ic"><use href="#i-open"/></svg><span class="lbl">Open</span></button>
+      <button class="btn needs-doc" data-action="add" title="Add pages from another PDF or an image"><svg class="ic"><use href="#i-add"/></svg><span class="lbl">Add file</span></button>
+    </div>
+
+    <div class="tools needs-doc-group" role="toolbar" aria-label="Markup tools">
+      <button class="btn icon tool needs-doc" data-tool="select" title="Select and move (V)" aria-pressed="true"><svg class="ic"><use href="#i-select"/></svg></button>
+      <span class="sep"></span>
+      <button class="btn icon tool needs-doc" data-tool="text" title="Text (T)" aria-pressed="false"><svg class="ic"><use href="#i-text"/></svg><i class="cbar"></i></button>
+      <button class="btn icon tool needs-doc" data-tool="pen" title="Pen (P)" aria-pressed="false"><svg class="ic"><use href="#i-pen"/></svg><i class="cbar"></i></button>
+      <button class="btn icon tool needs-doc" data-tool="highlight" title="Highlight (H)" aria-pressed="false"><svg class="ic"><use href="#i-highlight"/></svg><i class="cbar"></i></button>
+      <span class="sep"></span>
+      <button class="btn icon tool needs-doc" data-tool="rect" title="Box (R)" aria-pressed="false"><svg class="ic"><use href="#i-rect"/></svg><i class="cbar"></i></button>
+      <button class="btn icon tool needs-doc" data-tool="ellipse" title="Ellipse (O)" aria-pressed="false"><svg class="ic"><use href="#i-ellipse"/></svg><i class="cbar"></i></button>
+      <button class="btn icon tool needs-doc" data-tool="arrow" title="Arrow (A)" aria-pressed="false"><svg class="ic"><use href="#i-arrow"/></svg><i class="cbar"></i></button>
+      <span class="sep"></span>
+      <button class="btn icon tool needs-doc" data-tool="whiteout" title="Cover with white (W)" aria-pressed="false"><svg class="ic"><use href="#i-whiteout"/></svg></button>
+      <button class="btn icon needs-doc" data-action="image" title="Insert a picture or signature image (I)"><svg class="ic"><use href="#i-image"/></svg></button>
+    </div>
+
+    <div class="group">
+      <button class="btn icon needs-doc" data-action="undo" id="btnUndo" title="Undo (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+      <button class="btn icon needs-doc" data-action="redo" id="btnRedo" title="Redo (Ctrl+Shift+Z)"><svg class="ic"><use href="#i-redo"/></svg></button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="group">
+      <button class="btn needs-doc" data-action="arrange" id="btnArrange" aria-pressed="false" title="See all pages at once to reorder them"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">Arrange</span></button>
+      <button class="btn outline needs-doc" data-action="print" title="Print (Ctrl+P)"><svg class="ic"><use href="#i-print"/></svg><span class="lbl">Print</span></button>
+      <button class="btn primary needs-doc" data-action="download" title="Download the edited PDF (Ctrl+S)"><svg class="ic"><use href="#i-download"/></svg><span class="lbl">Download</span></button>
+    </div>
+  </header>
+
+  <div class="strip" id="strip" aria-live="polite"></div>
+
+  <main class="workspace">
+    <aside class="pages" id="pages" aria-label="Pages">
+      <div class="thumbs" id="thumbs" tabindex="0" aria-label="Page thumbnails. Drag to reorder."></div>
+    </aside>
+    <section class="mat" id="mat" data-tool="select">
+      <div class="viewer" id="viewer">
+        <div class="sheets" id="sheets"></div>
+      </div>
+      <div class="empty" id="empty">
+        <div class="drop-sheet">
+          <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h16l8 8v28H13z M29 6v8h8 M25 22v12 M19.5 28.5L25 34l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h1>Drop a PDF here</h1>
+          <p>Or open one from your computer. You can add more PDFs afterwards to combine them.</p>
+          <button class="btn primary lg" data-action="open"><svg class="ic"><use href="#i-open"/></svg>Open PDF</button>
+          <p class="fine">Files stay on this device. Nothing is uploaded.</p>
+        </div>
+      </div>
+      <div class="drop-hint" id="dropHint">Drop to add these pages</div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <div class="group">
+      <button class="btn icon" data-action="sidebar" id="btnSidebar" title="Show or hide page thumbnails" aria-pressed="true"><svg class="ic"><use href="#i-sidebar"/></svg></button>
+      <span class="pagelabel" id="pageLabel"></span>
+      <button class="btn icon needs-doc" data-action="rotl" title="Rotate left ( [ )"><svg class="ic"><use href="#i-rotl"/></svg></button>
+      <button class="btn icon needs-doc" data-action="rotr" title="Rotate right ( ] )"><svg class="ic"><use href="#i-rotr"/></svg></button>
+      <button class="btn icon needs-doc" data-action="dup" title="Duplicate"><svg class="ic"><use href="#i-dup"/></svg></button>
+      <button class="btn icon needs-doc" data-action="blank" title="Insert a blank page after this one"><svg class="ic"><use href="#i-blank"/></svg></button>
+      <button class="btn icon needs-doc" data-action="extract" title="Download only the selected pages"><svg class="ic"><use href="#i-extract"/></svg></button>
+      <button class="btn icon needs-doc danger" data-action="delpages" title="Delete page"><svg class="ic"><use href="#i-trash"/></svg></button>
+    </div>
+    <div class="group nav">
+      <button class="btn icon needs-doc" data-action="prev" title="Previous page"><svg class="ic"><use href="#i-left"/></svg></button>
+      <input id="pageNum" class="pagenum needs-doc" type="text" inputmode="numeric" aria-label="Page number" value="0">
+      <span class="pagecount" id="pageCount">of 0</span>
+      <button class="btn icon needs-doc" data-action="next" title="Next page"><svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="group zoom">
+      <button class="btn icon needs-doc" data-action="zoomout" title="Zoom out (Ctrl+−)"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <button class="btn zoomlabel needs-doc" data-action="zoom100" id="zoomLabel" title="Actual size">100%</button>
+      <button class="btn icon needs-doc" data-action="zoomin" title="Zoom in (Ctrl+=)"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button class="btn icon needs-doc" data-action="fitw" id="btnFitW" title="Fit width (Ctrl+0)"><svg class="ic"><use href="#i-fitw"/></svg></button>
+      <button class="btn icon needs-doc" data-action="fitp" id="btnFitP" title="Fit whole page"><svg class="ic"><use href="#i-fitp"/></svg></button>
+    </div>
+  </footer>
+</div>
+
+<div id="print-root"></div>
+<div id="print-hint">To print your PDF, use the Print button in Paperweight or press Ctrl+P.</div>
+
+<div class="busy" id="busy" hidden>
+  <div class="busy-card" role="status">
+    <p id="busyText">Working…</p>
+    <div class="bar"><i id="busyBar"></i></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fileInput" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+<input type="file" id="imageInput" accept="image/*" hidden>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
